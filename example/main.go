@@ -10,10 +10,10 @@ import (
 
 func main() {
 	if len(os.Args) != 2 {
-		log.Fatal("Usage: go run main.go <token>")
+		log.Fatal("Usage: go run main.go <album link or token>")
 	}
 
-	token := os.Args[1]
+	token := icloudalbum.TokenFromURL(os.Args[1])
 	client := icloudalbum.NewClient()
 
 	response, err := client.GetImages(token)

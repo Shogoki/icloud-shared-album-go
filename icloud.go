@@ -24,6 +24,10 @@ type Client struct {
 	// do not belong in a production log. Set it to log.Printf (or similar)
 	// while debugging.
 	Logf func(format string, args ...any)
+
+	// cloudKitBase overrides the CloudKit web services host; tests point it
+	// at a local server. Empty means the real one.
+	cloudKitBase string
 }
 
 // logf forwards to Logf when the caller has opted into tracing, and is a no-op
@@ -45,8 +49,15 @@ func NewClient() *Client {
 	}
 }
 
-// GetImages retrieves images from an iCloud shared album
+// GetImages retrieves images from an iCloud shared album. The token is the
+// album's identifier from its sharing link — see TokenFromURL — and may be
+// either a legacy sharedstreams token or the CloudKit shortGUID that albums
+// created by newer versions of Photos use.
 func (c *Client) GetImages(token string) (*Response, error) {
+	if isShortGUID(token) {
+		return c.getCloudKitImages(token)
+	}
+
 	baseURL := getBaseURL(token)
 	c.logf("Initial baseURL: %s\n", baseURL)
 	
