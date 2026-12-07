@@ -44,9 +44,12 @@ type ErrorResponse struct {
 	Message string `json:"message"`
 }
 
-// pickDerivatives returns a photo's smallest and largest derivative. iCloud
-// ships two per photo — a 342px preview and the full-size original — but the
-// set is not guaranteed, so both are chosen by file size rather than by key.
+// pickDerivatives returns a photo's smallest and largest derivative. Legacy
+// albums ship two per photo, keyed by size — a 342px preview and a 2048px
+// rendition. CloudKit albums (photos.icloud.com/shared/album links) key them
+// by resource name — a 360×480 JPEGThumb and a 2048px JPEGMed for a typical
+// photo, plus video renditions for a video. Neither set is guaranteed, so
+// both are chosen by file size rather than by key.
 //
 // Keys are visited in sorted order so that equal file sizes resolve the same
 // way on every call. Map iteration order would otherwise make the choice, and
