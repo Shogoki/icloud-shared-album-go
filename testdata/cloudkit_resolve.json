@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "shortGUID": {"value": "08cAbCdEfGhIjKlMnOp-QrS_t", "shouldFetchRootRecord": true},
+      "containerIdentifier": "com.apple.photos.cloud",
+      "environment": "production",
+      "databaseScope": "SHARED",
+      "zoneID": {
+        "zoneName": "SharedCollection-00000000-0000-0000-0000-000000000001",
+        "ownerRecordName": "_owner",
+        "zoneType": "REGULAR_CUSTOM_ZONE"
+      },
+      "share": {
+        "recordName": "cloudkit.zoneshare",
+        "recordType": "cloudkit.share",
+        "fields": {
+          "cloudkit.type": {"value": "photos_sharedcollections", "type": "STRING"},
+          "cloudkit.title": {"value": "Summer Trip", "type": "STRING"}
+        },
+        "publicPermission": "READ_WRITE",
+        "publicAnonymousAccess": true,
+        "shortGUID": "08cAbCdEfGhIjKlMnOp-QrS_t"
+      },
+      "ownerIdentity": {
+        "userRecordName": "_owner",
+        "nameComponents": {"givenName": "Jane", "familyName": "Doe"},
+        "lookupInfo": {"emailAddress": "jane@example.com"}
+      },
+      "anonymousPublicAccess": {
+        "token": "anon-token",
+        "tokenTTL": 1200000,
+        "databasePartition": "{{SERVER}}",
+        "resolvedPartitionNumber": 71
+      },
+      "minimallyResolved": false,
+      "requireAppleLogin": false
+    }
+  ]
+}

@@ -46,7 +46,7 @@ docker-compose up --build
 Fetches photos from an iCloud shared album.
 
 **Parameters:**
-- `key` (path parameter): The album token from the iCloud shared album URL
+- `key` (path parameter): The album token from the iCloud shared album URL — the part after `#` in `www.icloud.com/sharedalbum/#…` links, or the last path segment of `photos.icloud.com/shared/album/…` links
 
 **Response:**
 ```json

@@ -1,0 +1,76 @@
+{
+  "records": [
+    {
+      "recordName": "master-live",
+      "recordType": "CPLMaster",
+      "fields": {
+        "itemType": {"value": "public.heic", "type": "STRING"},
+        "filenameEnc": {"value": "SU1HXzAwMDEuSEVJQw==", "type": "ENCRYPTED_BYTES"},
+        "resOriginalRes": {"value": {"fileChecksum": "orig-live", "size": 2551794, "downloadURL": "https://cvws.example/B/orig-live/${f}?e=1"}, "type": "ASSETID"},
+        "resOriginalFileType": {"value": "public.heic", "type": "STRING"},
+        "resOriginalWidth": {"value": 5712, "type": "INT64"},
+        "resOriginalHeight": {"value": 4284, "type": "INT64"},
+        "resJPEGMedRes": {"value": {"fileChecksum": "med-live", "size": 811155, "downloadURL": "https://cvws.example/B/med-live/${f}?e=1"}, "type": "ASSETID"},
+        "resJPEGMedFileType": {"value": "public.jpeg", "type": "STRING"},
+        "resJPEGMedWidth": {"value": 1536, "type": "INT64"},
+        "resJPEGMedHeight": {"value": 2048, "type": "INT64"},
+        "resJPEGThumbRes": {"value": {"fileChecksum": "thumb-live", "size": 122243, "downloadURL": "https://cvws.example/B/thumb-live/${f}?e=1"}, "type": "ASSETID"},
+        "resJPEGThumbFileType": {"value": "public.jpeg", "type": "STRING"},
+        "resJPEGThumbWidth": {"value": 360, "type": "INT64"},
+        "resJPEGThumbHeight": {"value": 480, "type": "INT64"},
+        "resOriginalVidComplRes": {"value": {"fileChecksum": "vidcompl-live", "size": 3668482, "downloadURL": "https://cvws.example/B/vidcompl-live/${f}?e=1"}, "type": "ASSETID"},
+        "resOriginalVidComplFileType": {"value": "com.apple.quicktime-movie", "type": "STRING"},
+        "resVidMedRes": {"value": {"fileChecksum": "vidmed-live", "size": 855705, "downloadURL": "https://cvws.example/B/vidmed-live/${f}?e=1"}, "type": "ASSETID"},
+        "resVidMedFileType": {"value": "com.apple.quicktime-movie", "type": "STRING"},
+        "resVidSmallRes": {"value": {"fileChecksum": "vidsmall-live", "size": 260637, "downloadURL": "https://cvws.example/B/vidsmall-live/${f}?e=1"}, "type": "ASSETID"},
+        "resVidSmallFileType": {"value": "com.apple.quicktime-movie", "type": "STRING"}
+      }
+    },
+    {
+      "recordName": "master-edited",
+      "recordType": "CPLMaster",
+      "fields": {
+        "filenameEnc": {"value": "SU1HXzAwMDIuSEVJQw==", "type": "ENCRYPTED_BYTES"},
+        "resJPEGMedRes": {"value": {"fileChecksum": "med-unedited", "size": 700000, "downloadURL": "https://cvws.example/B/med-unedited/${f}?e=1"}, "type": "ASSETID"},
+        "resJPEGMedFileType": {"value": "public.jpeg", "type": "STRING"},
+        "resJPEGMedWidth": {"value": 1536, "type": "INT64"},
+        "resJPEGMedHeight": {"value": 2048, "type": "INT64"}
+      }
+    },
+    {
+      "recordName": "ASSET-LIVE",
+      "recordType": "CPLAsset",
+      "fields": {
+        "masterRef": {"value": {"recordName": "master-live", "action": "DELETE_SELF"}, "type": "REFERENCE"},
+        "assetDate": {"value": 1795649696580, "type": "TIMESTAMP"},
+        "addedDate": {"value": 1796132904909, "type": "TIMESTAMP"},
+        "assetBatchId": {"value": "BATCH-1", "type": "STRING"},
+        "captionEnc": {"value": "U3Vuc2V0IG92ZXIgdGhlIGJheQ==", "type": "ENCRYPTED_BYTES"},
+        "duration": {"value": 0, "type": "INT64"}
+      }
+    },
+    {
+      "recordName": "ASSET-EDITED",
+      "recordType": "CPLAsset",
+      "fields": {
+        "masterRef": {"value": {"recordName": "master-edited", "action": "DELETE_SELF"}, "type": "REFERENCE"},
+        "assetDate": {"value": 1795649800000, "type": "TIMESTAMP"},
+        "adjustmentType": {"value": "com.apple.photo", "type": "STRING"},
+        "resJPEGFullRes": {"value": {"fileChecksum": "full-edited", "size": 577123, "downloadURL": "https://cvws.example/B/full-edited/${f}?e=1"}, "type": "ASSETID"},
+        "resJPEGFullFileType": {"value": "public.heic", "type": "STRING"},
+        "resJPEGFullWidth": {"value": 5712, "type": "INT64"},
+        "resJPEGFullHeight": {"value": 4284, "type": "INT64"},
+        "resJPEGMedRes": {"value": {"fileChecksum": "med-edited", "size": 306576, "downloadURL": "https://cvws.example/B/med-edited/${f}?e=1"}, "type": "ASSETID"},
+        "resJPEGMedFileType": {"value": "public.jpeg", "type": "STRING"},
+        "resJPEGMedWidth": {"value": 2048, "type": "INT64"},
+        "resJPEGMedHeight": {"value": 1536, "type": "INT64"},
+        "resJPEGThumbRes": {"value": {"fileChecksum": "thumb-edited", "size": 40296, "downloadURL": "https://cvws.example/B/thumb-edited/${f}?e=1"}, "type": "ASSETID"},
+        "resJPEGThumbFileType": {"value": "public.jpeg", "type": "STRING"},
+        "resJPEGThumbWidth": {"value": 480, "type": "INT64"},
+        "resJPEGThumbHeight": {"value": 360, "type": "INT64"}
+      }
+    }
+  ],
+  "continuationMarker": "page-2-marker",
+  "syncToken": "sync"
+}

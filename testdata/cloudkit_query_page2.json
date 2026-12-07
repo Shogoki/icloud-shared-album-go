@@ -1,0 +1,65 @@
+{
+  "records": [
+    {
+      "recordName": "master-video",
+      "recordType": "CPLMaster",
+      "fields": {
+        "filenameEnc": {"value": "SU1HXzAwMDMuTU9W", "type": "ENCRYPTED_BYTES"},
+        "resOriginalRes": {"value": {"fileChecksum": "orig-video", "size": 90000000, "downloadURL": "https://cvws.example/B/orig-video/${f}?e=1"}, "type": "ASSETID"},
+        "resOriginalFileType": {"value": "com.apple.quicktime-movie", "type": "STRING"},
+        "resJPEGThumbRes": {"value": {"fileChecksum": "thumb-video", "size": 50000, "downloadURL": "https://cvws.example/B/thumb-video/${f}?e=1"}, "type": "ASSETID"},
+        "resJPEGThumbFileType": {"value": "public.jpeg", "type": "STRING"},
+        "resJPEGThumbWidth": {"value": 480, "type": "INT64"},
+        "resJPEGThumbHeight": {"value": 270, "type": "INT64"},
+        "resVidSmallRes": {"value": {"fileChecksum": "vidsmall-video", "size": 2000000, "downloadURL": "https://cvws.example/B/vidsmall-video/${f}?e=1"}, "type": "ASSETID"},
+        "resVidSmallFileType": {"value": "com.apple.quicktime-movie", "type": "STRING"},
+        "resVidSmallWidth": {"value": 640, "type": "INT64"},
+        "resVidSmallHeight": {"value": 360, "type": "INT64"},
+        "resVidMedRes": {"value": {"fileChecksum": "vidmed-video", "size": 8000000, "downloadURL": "https://cvws.example/B/vidmed-video/${f}?e=1"}, "type": "ASSETID"},
+        "resVidMedFileType": {"value": "public.mpeg-4", "type": "STRING"},
+        "resVidMedWidth": {"value": 1280, "type": "INT64"},
+        "resVidMedHeight": {"value": 720, "type": "INT64"}
+      }
+    },
+    {
+      "recordName": "master-jpeg",
+      "recordType": "CPLMaster",
+      "fields": {
+        "resOriginalRes": {"value": {"fileChecksum": "orig-jpeg", "size": 3500000, "downloadURL": "https://cvws.example/B/orig-jpeg/${f}?e=1"}, "type": "ASSETID"},
+        "resOriginalFileType": {"value": "public.jpeg", "type": "STRING"},
+        "resOriginalWidth": {"value": 4032, "type": "INT64"},
+        "resOriginalHeight": {"value": 3024, "type": "INT64"},
+        "resJPEGThumbRes": {"value": {"fileChecksum": "thumb-jpeg", "size": 90000, "downloadURL": "https://cvws.example/B/thumb-jpeg/${f}?e=1"}, "type": "ASSETID"},
+        "resJPEGThumbFileType": {"value": "public.jpeg", "type": "STRING"},
+        "resJPEGThumbWidth": {"value": 480, "type": "INT64"},
+        "resJPEGThumbHeight": {"value": 360, "type": "INT64"}
+      }
+    },
+    {
+      "recordName": "ASSET-VIDEO",
+      "recordType": "CPLAsset",
+      "fields": {
+        "masterRef": {"value": {"recordName": "master-video", "action": "DELETE_SELF"}, "type": "REFERENCE"},
+        "assetDate": {"value": 1795650000000, "type": "TIMESTAMP"},
+        "duration": {"value": 12, "type": "INT64"}
+      }
+    },
+    {
+      "recordName": "ASSET-JPEG",
+      "recordType": "CPLAsset",
+      "fields": {
+        "masterRef": {"value": {"recordName": "master-jpeg", "action": "DELETE_SELF"}, "type": "REFERENCE"},
+        "assetDate": {"value": 1795651000000, "type": "TIMESTAMP"}
+      }
+    },
+    {
+      "recordName": "ASSET-ORPHAN",
+      "recordType": "CPLAsset",
+      "fields": {
+        "masterRef": {"value": {"recordName": "master-missing", "action": "DELETE_SELF"}, "type": "REFERENCE"},
+        "assetDate": {"value": 1795652000000, "type": "TIMESTAMP"}
+      }
+    }
+  ],
+  "syncToken": "sync"
+}
