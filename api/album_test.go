@@ -40,6 +40,59 @@ func twoDerivatives(name string) map[string]icloudalbum.Derivative {
 	}
 }
 
+// CloudKit albums key derivatives by resource name and, for a video, mix a
+// JPEG poster with several video renditions. The thumbnail must still be the
+// poster and "full" the largest rendition.
+func TestPickDerivativesCloudKit(t *testing.T) {
+	tests := []struct {
+		name                string
+		derivs              map[string]icloudalbum.Derivative
+		wantThumb, wantFull string
+	}{
+		{
+			name: "photo",
+			derivs: map[string]icloudalbum.Derivative{
+				"JPEGThumb": deriv("thumb", 122_243, 360, 480),
+				"JPEGMed":   deriv("med", 811_155, 1536, 2048),
+			},
+			wantThumb: "thumb",
+			wantFull:  "med",
+		},
+		{
+			name: "photo with a JPEG original",
+			derivs: map[string]icloudalbum.Derivative{
+				"JPEGThumb": deriv("thumb", 90_000, 480, 360),
+				"JPEGMed":   deriv("med", 700_000, 2048, 1536),
+				"Original":  deriv("orig", 3_500_000, 4032, 3024),
+			},
+			wantThumb: "thumb",
+			wantFull:  "orig",
+		},
+		{
+			name: "video",
+			derivs: map[string]icloudalbum.Derivative{
+				"JPEGThumb": deriv("poster", 50_000, 480, 270),
+				"VidSmall":  deriv("vid-small", 2_000_000, 640, 360),
+				"VidMed":    deriv("vid-med", 8_000_000, 1280, 720),
+			},
+			wantThumb: "poster",
+			wantFull:  "vid-med",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			thumb, full, ok := pickDerivatives(photo("p", time.Now(), tt.derivs))
+			if !ok {
+				t.Fatal("pickDerivatives reported no derivatives")
+			}
+			if *thumb.URL != tt.wantThumb || *full.URL != tt.wantFull {
+				t.Errorf("picked thumb=%s full=%s, want thumb=%s full=%s",
+					*thumb.URL, *full.URL, tt.wantThumb, tt.wantFull)
+			}
+		})
+	}
+}
+
 func TestPickDerivatives(t *testing.T) {
 	thumb, full, ok := pickDerivatives(photo("a", time.Now(), twoDerivatives("a")))
 	if !ok {

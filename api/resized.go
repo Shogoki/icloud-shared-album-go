@@ -17,8 +17,9 @@ import (
 	"golang.org/x/image/draw"
 )
 
-// iCloud stores two derivatives per photo: a 342px preview and the original,
-// typically 2048px and 0.3–1.3MB. Neither fits most of what a page shows —
+// iCloud serves two derivatives per photo: a small preview (342px in legacy
+// albums, 360×480 in CloudKit ones) and a full rendition, typically 2048px
+// and 0.3–1.3MB. Neither fits most of what a page shows —
 // the preview is blurry on a retina screen, and the original is several times
 // more bytes than the screen can use. The proxy therefore makes two sizes of
 // its own by scaling the original down so its longer edge is at most:

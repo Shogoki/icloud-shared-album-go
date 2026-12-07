@@ -97,7 +97,7 @@ Streams one image, optionally suffixed `.jpg`. `size` is one of:
 
 | size | what | typical |
 |---|---|---|
-| `thumb` | iCloud's preview, as stored | 342px, 30–110 KB |
+| `thumb` | iCloud's preview, as stored | 342px (360×480 for `photos.icloud.com` albums), 30–125 KB |
 | `small` | the original scaled so its longer edge is at most 640px, JPEG q80 | 25–110 KB |
 | `medium` | the original scaled so its longer edge is at most 1024px, JPEG q80 | 60–260 KB |
 | `full` | the original, as stored | 2048px, 0.3–1.3 MB |
@@ -236,9 +236,11 @@ Photos are sorted by date created, ascending, with a `photoGuid` tiebreak so
 photos sharing a timestamp keep a stable order between calls — a generator that
 commits this order to markup would otherwise see spurious diffs.
 
-iCloud ships two derivatives per photo (a ~342px preview and the original), but
-that is not guaranteed, so the thumbnail and full image are chosen as the
-smallest and largest by file size.
+iCloud ships two derivatives per photo — a preview and a ~2048px rendition.
+Legacy albums key them by size (`342`, `2048`); `photos.icloud.com/shared/album`
+albums key them by resource name (`JPEGThumb`, `JPEGMed`, sometimes a JPEG
+`Original`, and video renditions for videos). Neither set is guaranteed, so the
+thumbnail and full image are chosen as the smallest and largest by file size.
 
 ## Development
 
